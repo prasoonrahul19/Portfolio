@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Kumar | Backend Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M 20 25 L 60 50 L 20 75 M 50 85 L 90 85' fill='none' stroke='%238bc34a' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Portfolio of Rahul Kumar, a Backend Engineer specializing in Node.js, Ruby on Rails, system design, and distributed architectures.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg width="20" height="20" viewBox="0 0 100 100" class="logo-svg">
+          <path d="M 20 25 L 60 50 L 20 75 M 50 85 L 90 85" fill="none" stroke="#8bc34a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>~/rahul-kumar</span>
+      </a>
+      <nav class="nav-links">
+        <!-- GitHub Dropdown -->
+        <div class="github-dropdown" id="githubDropdown">
+          <button class="github-dropdown-trigger" id="githubDropdownBtn" aria-haspopup="true" aria-expanded="false">
+            GitHub
+            <svg class="dropdown-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="github-dropdown-menu" id="githubDropdownMenu" role="menu">
+            <a href="https://github.com/prasoonrahul19" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.031 1.531 1.031.892 1.529 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.447-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.295 2.748-1.026 2.748-1.026.546 1.378.202 2.397.1 2.65.641.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.338-.012 2.417-.012 2.745 0 .268.18.58.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+              Personal
+            </a>
+            <a href="https://github.com/RahulLearnyst" target="_blank" rel="noopener noreferrer" role="menuitem">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.003.07 1.531 1.031 1.531 1.031.892 1.529 2.341 1.088 2.91.832.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.447-1.272.098-2.65 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0 1 12 6.836a9.59 9.59 0 0 1 2.504.337c1.909-1.295 2.748-1.026 2.748-1.026.546 1.378.202 2.397.1 2.65.641.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.338-.012 2.417-.012 2.745 0 .268.18.58.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/>
+              </svg>
+              Company
+            </a>
+          </div>
+        </div>
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://codolio.com/profile/XZwMR8ig" target="_blank" rel="noopener noreferrer" class="nav-codolio">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          Codolio
+        </a>
+        <a href="https://drive.google.com/file/d/12eq8SUfvw3me5zBKw1zfpseiJMYj-a1O/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-resume">Resume</a>
+        <a href="#contact" class="btn-nav">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="content-container">
+    
+    <!-- Hero / Profile Section & API Explorer -->
+    <section class="hero-grid">
+      <div class="profile-section">
+        <div class="profile-header">
+          <h1>Rahul Kumar</h1>
+          <div class="subtitle">SDE @ <a href="https://www.learnyst.com" target="_blank" rel="noopener noreferrer">Learnyst</a></div>
+        </div>
+        
+        <p class="bio">
+          Backend Engineer with hands-on experience building scalable systems using Node.js, Ruby on Rails, and distributed architectures. Expert in async processing, database query optimization, message-driven workflows (RabbitMQ/Sidekiq), and AI pipeline integrations.
+        </p>
+
+        <!-- Dynamic metric cards to wow recruiters -->
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span class="metric-val">30-40%</span>
+            <span class="metric-label">Payload Reduction</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">528+</span>
+            <span class="metric-label">DSA Solved</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-val">Zero</span>
+            <span class="metric-label">Downtime GraphQL Migrations</span>
+          </div>
+        </div>
+
+        <div class="links-container">
+          <a href="#contact" class="btn btn-primary">Connect</a>
+          <a href="https://github.com/prasoonrahul19" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+          <a href="https://github.com/RahulLearnyst" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Company GitHub</a>
+          <a href="https://drive.google.com/file/d/12eq8SUfvw3me5zBKw1zfpseiJMYj-a1O/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="btn btn-resume">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- API Explorer -->
+      <div class="api-section">
+        <div class="api-explorer">
+          <div class="window-controls">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <div class="api-explorer-header">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            <span class="tab-title">api_gateway</span>
+          </div>
+          <div class="request-bar">
+            <div class="http-method">GET</div>
+            <select class="endpoint-select" id="endpointSelect">
+              <option value="/api/v1/cv/profile">/api/v1/cv/profile</option>
+              <option value="/api/v1/cv/skills">/api/v1/cv/skills</option>
+              <option value="/api/v1/cv/projects">/api/v1/cv/projects</option>
+            </select>
+            <button class="copy-btn" id="copyUrlBtn" title="Copy endpoint">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+            </button>
+            <button class="execute-btn" id="executeBtn">Execute</button>
+          </div>
+          <div class="response-panel" id="responsePanel">
+            <div class="res-hint">
+              <span class="cli-prompt">$</span> Select an endpoint and click execute to query my live Express API...<span class="terminal-cursor"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GitHub Contributions Section -->
+    <section class="github-section">
+      <h2 class="section-title">git-activity.log</h2>
+      <p class="section-desc">
+        Merged contributions from my personal profile (<a href="https://github.com/prasoonrahul19" target="_blank" rel="noopener noreferrer">prasoonrahul19</a>) and company profile (<a href="https://github.com/RahulLearnyst" target="_blank" rel="noopener noreferrer">RahulLearnyst</a>) generated dynamically by Node.js.
+      </p>
+      <div class="heatmap-card">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="api-explorer-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+          <span class="tab-title">github_heatmap_merger.sh</span>
+        </div>
+        <div class="heatmap-container" id="heatmapContainer">
+          <div class="loading-state">
+            <span class="spinner"></span> Loading contributions graph...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coding Activity Section -->
+    <section class="coding-section" id="coding-activity">
+      <h2 class="section-title">coding-activity.log</h2>
+      <p class="section-desc">
+        Merged submission activity across
+        <a href="https://leetcode.com/u/Rahul_19_08" target="_blank" rel="noopener noreferrer">LeetCode</a>,
+        <a href="https://codeforces.com/profile/prasoon_rahul" target="_blank" rel="noopener noreferrer">Codeforces</a>, and
+        <a href="https://www.codechef.com/users/silent_code08" target="_blank" rel="noopener noreferrer">CodeChef</a>.
+        All tracked on <a href="https://codolio.com/profile/XZwMR8ig" target="_blank" rel="noopener noreferrer">Codolio ↗</a>.
+      </p>
+
+      <!-- Merged heatmap card -->
+      <div class="heatmap-card coding-heatmap-card">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="api-explorer-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <span class="tab-title">coding_heatmap_merger.sh</span>
+          <span class="platform-badges">
+            <span class="platform-badge lc">LC</span>
+            <span class="platform-badge cf">CF</span>
+            <span class="platform-badge cc">CC</span>
+          </span>
+        </div>
+        <div class="heatmap-container" id="codingHeatmapContainer">
+          <div class="loading-state">
+            <span class="spinner"></span> Merging coding activity...
+          </div>
+        </div>
+      </div>
+
+      <!-- Platform stat cards -->
+      <div class="coding-stats-grid" id="codingStatsGrid">
+        <!-- LeetCode card -->
+        <div class="coding-stat-card" id="lcCard">
+          <div class="stat-card-header">
+            <span class="stat-platform-icon lc-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 1.271 1.818l4.277 4.193.039.038c2.248 2.165 5.852 2.133 8.063-.074l2.396-2.426.269-.287a5.372 5.372 0 0 0 1.181-3.452 5.5 5.5 0 0 0-.051-.784 5.312 5.312 0 0 0-.55-1.804 5.576 5.576 0 0 0-1.16-1.546l-.267-.249-.135-.118c-.073-.06-.147-.117-.224-.172a4.62 4.62 0 0 0-.457-.272 3.944 3.944 0 0 0-1.308-.38 3.89 3.89 0 0 0-2.402.577 4.068 4.068 0 0 0-.457.332l-.145.129-.046.044-1.354 1.37a.778.778 0 0 1-1.097 0l-2.584-2.611a.779.779 0 0 1 0-1.101l5.235-5.29a.778.778 0 0 1 1.097 0l1.752 1.77a.778.778 0 0 0 1.097-1.102l-1.752-1.77A2.335 2.335 0 0 0 13.483 0z"/></svg>
+            </span>
+            <span class="stat-platform-name">LeetCode</span>
+            <a href="https://leetcode.com/u/Rahul_19_08" target="_blank" rel="noopener noreferrer" class="stat-ext-link" title="Open profile">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-item">
+              <span class="stat-value" id="lcSolved">—</span>
+              <span class="stat-label">Problems Solved</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="lcRanking">—</span>
+              <span class="stat-label">Global Ranking</span>
+            </div>
+          </div>
+          <div class="stat-card-footer" id="lcStatus"></div>
+        </div>
+
+        <!-- Codeforces card -->
+        <div class="coding-stat-card" id="cfCard">
+          <div class="stat-card-header">
+            <span class="stat-platform-icon cf-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M4.5 7.5C5.328 7.5 6 8.172 6 9v10.5c0 .828-.672 1.5-1.5 1.5h-3C.672 21 0 20.328 0 19.5V9c0-.828.672-1.5 1.5-1.5h3zm9-4.5c.828 0 1.5.672 1.5 1.5V19.5c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5V4.5C9 3.672 9.672 3 10.5 3h3zm9 7.5c.828 0 1.5.672 1.5 1.5v9c0 .828-.672 1.5-1.5 1.5h-3c-.828 0-1.5-.672-1.5-1.5v-9c0-.828.672-1.5 1.5-1.5h3z"/></svg>
+            </span>
+            <span class="stat-platform-name">Codeforces</span>
+            <a href="https://codeforces.com/profile/prasoon_rahul" target="_blank" rel="noopener noreferrer" class="stat-ext-link" title="Open profile">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-item">
+              <span class="stat-value" id="cfRating">—</span>
+              <span class="stat-label">Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="cfRank">—</span>
+              <span class="stat-label">Rank</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="cfSolved">—</span>
+              <span class="stat-label">Problems Solved</span>
+            </div>
+          </div>
+          <div class="stat-card-footer" id="cfStatus"></div>
+        </div>
+
+        <!-- CodeChef card -->
+        <div class="coding-stat-card" id="ccCard">
+          <div class="stat-card-header">
+            <span class="stat-platform-icon cc-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M11.257.004C5.227.264.051 5.56.004 11.592c-.052 6.46 5.137 11.738 11.57 11.738 6.387 0 11.57-5.205 11.57-11.629C23.144 5.163 17.793-.26 11.257.004zm-.801 3.908c.332 0 .606.27.606.601v1.81a.604.604 0 0 1-1.207 0v-1.81c0-.331.27-.601.601-.601zm2.252 0c.33 0 .6.27.6.601v1.81a.6.6 0 0 1-1.2 0v-1.81c0-.331.27-.601.6-.601zm-4.43 2.39a.601.601 0 0 1 .601.601v.899h.604v-.899a.601.601 0 0 1 1.202 0v.899h.6v-.899a.6.6 0 0 1 1.201 0v.899h.601v-.899a.6.6 0 0 1 1.2 0v.899h.14c.332 0 .601.27.601.601 0 2.65-1.82 4.88-4.307 5.471v1.064a1.803 1.803 0 1 1-3.605 0v-1.064C4.824 13.27 3 11.04 3 8.403c0-.332.27-.601.601-.601h.14v-.899a.601.601 0 0 1 1.202 0v.899h.602v-.899a.601.601 0 0 1 1.2 0v.899h.135v-.899a.6.6 0 0 1 .6-.601z"/></svg>
+            </span>
+            <span class="stat-platform-name">CodeChef</span>
+            <a href="https://www.codechef.com/users/silent_code08" target="_blank" rel="noopener noreferrer" class="stat-ext-link" title="Open profile">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="stat-card-body">
+            <div class="stat-item">
+              <span class="stat-value" id="ccRating">—</span>
+              <span class="stat-label">Rating</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value" id="ccSolved">—</span>
+              <span class="stat-label">Problems Solved</span>
+            </div>
+          </div>
+          <div class="stat-card-footer" id="ccStatus"></div>
+        </div>
+
+        <!-- Codolio link card -->
+        <div class="coding-stat-card codolio-card">
+          <div class="stat-card-header">
+            <span class="stat-platform-icon codolio-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+            </span>
+            <span class="stat-platform-name">Codolio</span>
+            <a href="https://codolio.com/profile/XZwMR8ig" target="_blank" rel="noopener noreferrer" class="stat-ext-link" title="Open profile">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+          <div class="stat-card-body codolio-body">
+            <p>All platforms aggregated in one place — ratings, streaks, heatmap &amp; more.</p>
+            <a href="https://codolio.com/profile/XZwMR8ig" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm codolio-btn">
+              View Full Profile ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work Experience & Education Section -->
+    <section class="experience-section">
+      <h2 class="section-title">experience_history.json</h2>
+      <div class="timeline-container">
+        
+        <!-- Learnyst -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <h3>SDE Intern, Backend</h3>
+            <span class="timeline-org">Learnyst</span>
+            <span class="timeline-date">Mar 2026 – Present</span>
+          </div>
+          <div class="timeline-content">
+            <ul>
+              <li>Migrated live community platform from REST to <strong>GraphQL</strong>, achieving <strong>30-40% payload reduction</strong> with zero-downtime deployment; resolved N+1 query issues and optimized database design.</li>
+              <li>Built and shipped an AI-powered Guru Discussion system to production, enabling learners to receive contextual doubt resolution directly within lesson pages.</li>
+              <li>Developed dual response modes: <strong>Autopilot</strong> (instant AI-generated responses) and <strong>Copilot</strong> (admin-reviewed responses), reducing response turnaround from hours to seconds.</li>
+              <li>Developed asynchronous processing pipelines using <strong>Sidekiq</strong> and <strong>Redis</strong>, enabling scalable handling of AI tasks across concurrent user requests.</li>
+              <li>Deployed and monitored production features through CI/CD pipelines using <strong>Docker</strong> and <strong>GCP</strong> infrastructure.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Consilio LLC -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <h3>Associate Engineer</h3>
+            <span class="timeline-org">Consilio LLC</span>
+            <span class="timeline-date">Jul 2025 – Dec 2025</span>
+          </div>
+          <div class="timeline-content">
+            <ul>
+              <li>Optimized data ingestion workflows processing <strong>terabytes of legal data</strong>, improving reliability, throughput, and pipeline efficiency across large-scale jobs.</li>
+              <li>Built distributed job processing and message-queue workflows using Relativity's Agent Framework, enabling seamless legal data migrations.</li>
+              <li>Debugged complex system interactions, conducted code reviews, and resolved issues collaborating with cross-functional teams.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-header">
+            <h3>B.E. in Information Science & Engineering</h3>
+            <span class="timeline-org">Sir M. Visvesvaraya Institute of Technology</span>
+            <span class="timeline-date">2021 – 2025</span>
+          </div>
+          <div class="timeline-content">
+            <p>Bengaluru, India // CGPA: 8.4/10</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section">
+      <h2 class="section-title">Projects.md</h2>
+      <div class="projects-container">
+        
+        <!-- Project 1 -->
+        <div class="project-card">
+          <div class="project-visual">
+            <!-- Simulated code representation of the system -->
+            <div class="visual-code">
+              <span class="code-comment">// Inter-Service Request Pipeline</span>
+              <span class="code-line"><span class="code-kw">const</span> rabbitmq = <span class="code-fn">require</span>(<span class="code-str">'amqplib'</span>);</span>
+              <span class="code-line"><span class="code-kw">const</span> connection = <span class="code-kw">await</span> rabbitmq.<span class="code-fn">connect</span>();</span>
+              <span class="code-line"><span class="code-kw">const</span> channel = <span class="code-kw">await</span> connection.<span class="code-fn">createChannel</span>();</span>
+              <span class="code-line"><span class="code-kw">await</span> channel.<span class="code-fn">assertQueue</span>(<span class="code-str">'bookings'</span>);</span>
+              <span class="code-line">channel.<span class="code-fn">sendToQueue</span>(<span class="code-str">'bookings'</span>, Buffer.<span class="code-fn">from</span>(JSON.<span class="code-fn">stringify</span>(bookingData)));</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <h3>Airline Ticket Booking System</h3>
+            <div class="tech-stack">
+              <span>Node.js</span>
+              <span>Express.js</span>
+              <span>MySQL</span>
+              <span>Sequelize</span>
+              <span>RabbitMQ</span>
+            </div>
+            <p>
+              Architected and built RESTful backend microservices for airline booking (search, booking, notifications). Designed message-driven inter-service communication via RabbitMQ for async workflows, scalability, and loose coupling. Implemented MySQL schemas using Sequelize ORM with migrations, relationships, and validations, securing APIs with JWT-based authentication and encryption.
+            </p>
+            <a href="https://github.com/prasoonrahul19" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View Repository
+            </a>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card alternate">
+          <div class="project-visual">
+            <div class="visual-code">
+              <span class="code-comment">// Payment Gateway Processing</span>
+              <span class="code-line"><span class="code-annotation">@PostMapping</span>(<span class="code-str">"/charge"</span>)</span>
+              <span class="code-line"><span class="code-kw">public</span> ResponseEntity&lt;?&gt; <span class="code-fn">processPayment</span>(<span class="code-annotation">@RequestBody</span> ChargeRequest req) {</span>
+              <span class="code-line">  Charge charge = stripeService.<span class="code-fn">charge</span>(req);</span>
+              <span class="code-line">  <span class="code-kw">return</span> ResponseEntity.<span class="code-fn">ok</span>(charge);</span>
+              <span class="code-line">}</span>
+            </div>
+          </div>
+          <div class="project-details">
+            <h3>Digital Asset Transaction Platform</h3>
+            <div class="tech-stack">
+              <span>Spring Boot</span>
+              <span>React</span>
+              <span>MySQL</span>
+              <span>Razorpay</span>
+              <span>Stripe</span>
+            </div>
+            <p>
+              Developed robust buy/sell workflows, transaction history, and search modules with strict data integrity. Integrated Razorpay and Stripe payment gateways for secure fiat transactions. Implemented Spring Security with JWT-based authorization and compliance-oriented architecture with secure error handling for payment-critical systems.
+            </p>
+            <a href="https://github.com/prasoonrahul19" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+              View Repository
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="contact-section" id="contact">
+      <h2 class="section-title">Contact.sh</h2>
+      <div class="contact-card">
+        <div class="window-controls">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="api-explorer-header">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#888" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+          </svg>
+          <span class="tab-title">ContactController.js</span>
+        </div>
+        <div class="contact-body">
+          <p class="contact-intro">
+            Need a secure API integration, a backend architecture built for scale, or simply want to connect? Submit a POST request directly to my contact endpoint below.
+          </p>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">name</label>
+                <input type="text" id="name" placeholder="John Doe" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label for="email">email</label>
+                <input type="email" id="email" placeholder="john@example.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="message">message</label>
+              <textarea id="message" rows="5" placeholder="Type your payload details here..." required></textarea>
+            </div>
+            
+            <div class="form-footer">
+              <!-- Submit button simulates a POST curl request -->
+              <button type="submit" class="btn btn-primary" id="submitBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+                POST /api/v1/contact
+              </button>
+              <div class="form-status" id="formStatus"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-content">
+      <p>&copy; 2026 Rahul Kumar. Made with Node.js &amp; Vanilla CSS/JS. Standardized REST APIs.</p>
+    </div>
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

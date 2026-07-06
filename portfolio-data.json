@@ -1,0 +1,77 @@
+{
+  "config": {
+    "controllerTabName": "api_gateway",
+    "accentColor": "#8bc34a",
+    "port": 5000
+  },
+  "profile": {
+    "name": "Rahul Kumar",
+    "title": "Backend Engineer",
+    "subTitle": "System Design & Distributed Architectures",
+    "bio": "Backend Engineer with hands-on experience building scalable systems using Node.js, Ruby on Rails, and distributed architectures. Shipped GraphQL migrations with 30-40% payload reduction and zero-downtime deployments. Expert in async processing, message queues, and AI workflows.",
+    "email": "prasoon.rahulkumar19@gmail.com",
+    "phone": "+91 8757637382",
+    "github": {
+      "personal": "prasoonrahul19",
+      "company": "RahulLearnyst",
+      "personalUrl": "https://github.com/prasoonrahul19",
+      "companyUrl": "https://github.com/RahulLearnyst"
+    },
+    "linkedinUrl": "https://linkedin.com",
+    "summary": "Backend engineer with hands-on experience building scalable systems using Node.js, Ruby on Rails, and distributed architectures. Shipped GraphQL migration (30-40% payload reduction, zero downtime) and AI-powered discussion system at Learnyst; optimized terabyte-scale data pipelines at Consilio. Strong expertise in system design, async processing (Sidekiq/Redis/RabbitMQ), and message-driven workflows.",
+    "metrics": {
+      "dsaProblemsSolved": "528+",
+      "payloadReduction": "30-40%"
+    }
+  },
+  "skills": {
+    "languages": ["C++", "Python", "JavaScript", "SQL", "MySQL", "Ruby"],
+    "backend": ["Node.js", "Express.js", "Ruby on Rails", "REST APIs", "GraphQL"],
+    "infrastructure": ["Redis", "RabbitMQ", "Sidekiq", "Docker", "GCP", "Cloud Storage", "Cloud Run", "Socket.IO", "Git", "Postman", "CI/CD"],
+    "coreCs": ["DSA", "System Design", "OOP", "DBMS", "OS"]
+  },
+  "experience": [
+    {
+      "company": "Learnyst",
+      "role": "SDE Intern, Backend",
+      "duration": "Mar 2026 – Present",
+      "location": "Bangalore",
+      "highlights": [
+        "Migrated live community platform from REST to GraphQL, achieving 30-40% payload reduction with zero-downtime deployment; resolved N+1 query issues and optimized database design.",
+        "Built and shipped an AI-powered Guru Discussion system to production, enabling learners to receive contextual doubt resolution directly within lesson pages.",
+        "Designed and implemented contextual retrieval and relevance-filtering mechanisms to ensure AI-generated responses remained aligned with lesson content and user queries.",
+        "Developed dual response modes: Autopilot (instant AI-generated responses) and Copilot (admin-reviewed responses), reducing response turnaround from hours to seconds.",
+        "Built a feedback-driven improvement workflow that routed downvoted AI responses through a proxy service for continuous evaluation and refinement of LLM outputs.",
+        "Developed asynchronous processing pipelines using Sidekiq and Redis, enabling scalable handling of AI tasks across concurrent user requests.",
+        "Deployed and monitored production features through CI/CD pipelines using Docker and GCP infrastructure."
+      ]
+    },
+    {
+      "company": "Consilio LLC",
+      "role": "Associate Engineer",
+      "duration": "Jul 2025 – Dec 2025",
+      "location": "Bangalore",
+      "highlights": [
+        "Optimized data ingestion workflows processing terabytes of legal data, improving reliability, throughput, and pipeline efficiency across large-scale jobs.",
+        "Built distributed job processing and message-queue workflows using Relativity's Agent Framework, enabling seamless legal data migrations and cross-team coordination.",
+        "Debugged complex system interactions, conducted code reviews, and resolved issues collaborating with cross-functional teams to enhance system performance."
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "airline-booking",
+      "title": "Airline Ticket Booking System",
+      "techStack": ["Node.js", "Express.js", "MySQL", "Sequelize", "RabbitMQ"],
+      "description": "Architected and built RESTful backend microservices for airline booking (search, booking, notifications). Designed message-driven inter-service communication via RabbitMQ for async workflows, scalability, and loose coupling. Implemented MySQL schemas using Sequelize ORM with migrations, relationships, and validations, securing APIs with JWT-based authentication and encryption.",
+      "githubUrl": "https://github.com/prasoonrahul19"
+    },
+    {
+      "id": "digital-asset-platform",
+      "title": "Digital Asset Transaction Platform",
+      "techStack": ["Spring Boot", "React", "MySQL", "Razorpay", "Stripe"],
+      "description": "Developed robust buy/sell workflows, transaction history, and search modules with strict data integrity. Integrated Razorpay and Stripe payment gateways for secure fiat transactions. Implemented Spring Security with JWT-based authorization and compliance-oriented architecture with secure error handling for payment-critical systems.",
+      "githubUrl": "https://github.com/prasoonrahul19"
+    }
+  ]
+}
