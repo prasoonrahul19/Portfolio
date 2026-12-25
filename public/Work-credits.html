@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Credit Coin · Rahul Kumar</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151124;color:#f5efff;font:16px/1.55 system-ui,sans-serif}h1,h2,p{margin:0}a{color:inherit;text-underline-offset:5px}
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;justify-content:center;align-items:center;gap:clamp(12px,4vw,38px);padding:13px;background:#161126e8;backdrop-filter:blur(12px);font-size:13px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}a:focus-visible{outline:2px solid #ffd08f;outline-offset:5px}
+.chapter{min-height:100svh;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:85px clamp(22px,9vw,130px) 55px;background:radial-gradient(ellipse at 76% 53%,#453660,transparent 43%),#171225}
+.chapter:nth-child(even){background:radial-gradient(ellipse at 24% 52%,#284c45,transparent 45%),#152b29}.chapter:nth-child(even) .copy{grid-column:2}.copy{position:relative;z-index:2;max-width:520px}
+h1,h2{font-size:clamp(43px,7vw,98px);line-height:.96;letter-spacing:-.075em;font-weight:675}
+.kicker{font-size:13px;color:#e0bb8a;font-weight:600;margin-bottom:11px}.body{max-width:40ch;margin-top:16px;color:#e3d9f1;font-size:clamp(15px,1.5vw,21px)}.chapter:nth-child(even) .body{color:#dcebe4}
+.hint{display:inline-block;margin-top:23px;color:#ffe5bc;font-size:14px}
+.contacts{display:flex;flex-wrap:wrap;gap:8px 13px;margin-top:19px;font-size:14px}
+.contacts a{padding:6px 9px;border:1px solid #ffffff4a;border-radius:7px;text-decoration:none}.contacts a:hover{background:#ffffff20}
+.coin-stage{position:fixed;top:0;left:0;z-index:1;width:var(--diameter,320px);aspect-ratio:1;display:grid;place-items:center;transform:translate3d(var(--x,0px),var(--y,0px),0) translate(-50%,-50%);pointer-events:none}.coin-stage canvas{position:absolute;width:100%;height:100%;inset:0}
+.coin-fallback{width:58%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 33% 24%,#fff4c1,#dca861 55%,#9a602b);border:5px double #c48a44;color:#673f26;font-size:clamp(44px,9vw,120px);box-shadow:0 7px #946130}.is-rendered .coin-fallback{visibility:hidden}
+.coin-fallback{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.78}.coin-fallback b{font-size:.86em}.coin-fallback small{font-size:clamp(8px,1.4vw,17px);letter-spacing:.14em;margin-top:.7em;font-weight:800}.case-note{margin-top:12px;color:#dbd2e8;font-size:13px;max-width:44ch}
+@media(max-width:710px){.chapter,.chapter:nth-child(even){grid-template-columns:1fr;align-content:end;padding-bottom:clamp(48px,11vh,95px)}.chapter:nth-child(even) .copy{grid-column:1}.body{margin-top:11px}.copy{max-width:510px}}
+@media(max-height:500px) and (max-width:710px){.chapter{min-height:560px}}
+</style></head><body>
+<nav aria-label="Credit Coin sections"><a href="/#work">← All work</a><a href="#purchase">Purchase</a><a href="#balance">Balance</a><a href="#usage">Usage</a></nav>
+<div class="coin-stage" hidden aria-hidden="true"><span class="coin-fallback"><b>1</b><small>CREDIT</small></span><canvas id="coin"></canvas></div>
+<main>
+<section class="chapter" id="top"><div class="copy"><p class="kicker">Learnyst · Billing</p><h1>Credit Coin</h1><p class="body">How an add-on purchase gives a school credits it can use.</p><a class="hint" href="#purchase">Follow the credit ↓</a></div></section>
+<section class="chapter" id="purchase"><div class="copy"><h2>Purchase</h2><p class="body">A school buys an add-on. The purchase is the starting point for the credits included with that add-on.</p></div></section>
+<section class="chapter" id="balance"><div class="copy"><h2>Credit balance</h2><p class="body">The balance tells the school how many credits it has left. Credits added increase it, and credits used reduce it.</p></div></section>
+<section class="chapter" id="usage"><div class="copy"><h2>Usage</h2><p class="body">When a school uses a feature that costs credits, the credits used can be traced back to its balance.</p><p class="case-note">This page illustrates how credits move from purchase to usage.</p><div class="contacts"><a href="/#work">← All work</a><a href="Work-ai-guru.html">Next · AI Guru Discussion →</a></div></div></section>
+</main>
+<script>
+const stage = document.querySelector('.coin-stage');
+const chapters = [...document.querySelectorAll('.chapter')];
+const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+window.coinRoute = {progress:0,sweep:0};
+let stops = [];
+let pending = 0;
+function measure() {
+  stops = chapters.map(chapter => chapter.getBoundingClientRect().top + scrollY);
+  position();
+}
+function position() {
+  pending = 0;
+  const next = stops.findIndex(top => top > scrollY);
+  const index = next < 0 ? stops.length-1 : Math.max(0,next-1);
+  const raw = next > 0 ? Math.min(1,Math.max(0,(scrollY-stops[index])/(stops[next]-stops[index]))) : 0;
+  const reduced = reducedMotion.matches;
+  const t = reduced ? Math.round(raw) : raw*raw*(3-2*raw);
+  const sweep = reduced ? 0 : Math.sin(t*Math.PI);
+  const mobile = innerWidth <= 710;
+  const left = mobile ? .31 : .25, right = 1-left;
+  const start = index%2 ? left : right;
+  const end = 1-start;
+  const x = (start+(end-start)*t)*innerWidth;
+  let baseY = innerHeight*.51;
+  if (mobile) {
+    const lowerEdge = Math.min(...[chapters[index],chapters[Math.min(index+1,chapters.length-1)]].map(chapter => chapter.querySelector('.copy').offsetTop));
+    baseY = Math.max(108,Math.min(innerHeight*.32,(lowerEdge+42)*.5));
+  }
+  const y = baseY - sweep*innerHeight*(mobile ? .075 : .20);
+  const size = mobile ? Math.min(innerWidth*.71,innerHeight*.36) : Math.min(innerWidth*.40,innerHeight*.68,540);
+  stage.style.setProperty('--x',x+'px');
+  stage.style.setProperty('--y',y+'px');
+  stage.style.setProperty('--diameter',size+'px');
+  window.coinRoute.progress = index+t;
+  window.coinRoute.sweep = sweep;
+  if (reduced) window.dispatchEvent(new Event('coinroutechange'));
+}
+function schedule() {
+  if(!pending)pending=requestAnimationFrame(position);
+}
+addEventListener('scroll',schedule,{passive:true});
+addEventListener('resize',measure);
+reducedMotion.addEventListener('change',measure);
+new ResizeObserver(measure).observe(document.querySelector('main'));
+stage.hidden=false;
+measure();
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+function startCoin() {
+  const canvas = document.querySelector('#coin');
+  const stage = canvas.parentElement;
+  const route = window.coinRoute;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.25;
+
+  const scene = new THREE.Scene();
+  const room = new RoomEnvironment();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(room, .06).texture;
+  room.dispose();
+  pmrem.dispose();
+  const camera = new THREE.PerspectiveCamera(32, 1, .1, 50);
+  camera.position.z = 5.5;
+
+  const gold = new THREE.MeshStandardMaterial({color:'#d6a356', metalness:.78, roughness:.26});
+  const edge = new THREE.MeshStandardMaterial({color:'#9c6431', metalness:.7, roughness:.34});
+  const coin = new THREE.Group();
+  scene.add(coin);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(1,1,.18,100), [edge,gold,gold]);
+  body.rotation.x = Math.PI/2;
+  coin.add(body);
+
+  const stamp = document.createElement('canvas');
+  stamp.width = stamp.height = 512;
+  const ctx = stamp.getContext('2d');
+  ctx.fillStyle = '#e1ae67';
+  ctx.fillRect(0,0,512,512);
+  ctx.strokeStyle = '#ae7739';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.arc(256,256,212,0,Math.PI*2);
+  ctx.stroke();
+  ctx.fillStyle = '#ae7739';
+  ctx.font = 'bold 220px system-ui,sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('1',256,240);
+  ctx.fillStyle = '#f9d890';
+  ctx.fillText('1',253,236);
+  ctx.fillStyle = '#835524';
+  ctx.font = '800 52px system-ui,sans-serif';
+  ctx.fillText('CREDIT',256,361);
+  const faceTexture = new THREE.CanvasTexture(stamp);
+  faceTexture.colorSpace = THREE.SRGBColorSpace;
+  const faceMaterial = new THREE.MeshStandardMaterial({map:faceTexture,metalness:.58,roughness:.34});
+  const faceGeometry = new THREE.CircleGeometry(.984,96);
+  const rimGeometry = new THREE.TorusGeometry(.969,.024,12,96);
+  for (const side of [1,-1]) {
+    const face = new THREE.Mesh(faceGeometry,faceMaterial);
+    face.position.z = side*.092;
+    if (side < 0) face.rotation.y = Math.PI;
+    const rim = new THREE.Mesh(rimGeometry,gold);
+    rim.position.z = side*.096;
+    coin.add(face,rim);
+  }
+  const grooves = new THREE.InstancedMesh(new THREE.BoxGeometry(.017,.021,.14),gold,90);
+  const ridge = new THREE.Object3D();
+  for (let i=0;i<grooves.count;i++) {
+    const angle = i/grooves.count*Math.PI*2;
+    ridge.position.set(Math.cos(angle)*.998,Math.sin(angle)*.998,0);
+    ridge.rotation.z = angle;
+    ridge.updateMatrix();
+    grooves.setMatrixAt(i,ridge.matrix);
+  }
+  coin.add(grooves);
+  const key = new THREE.DirectionalLight(0xffe0ac,2.4);
+  key.position.set(2,4,5);
+  const fill = new THREE.DirectionalLight(0xdac5ff,1.7);
+  fill.position.set(-4,1,1);
+  scene.add(key,fill);
+
+  let frame = 0;
+  let visible = true;
+  const trails = [-1,1].map(direction => {
+    const echo = coin.clone();
+    echo.visible = false;
+    scene.add(echo);
+    return {echo,direction};
+  });
+  function draw(time) {
+    frame = 0;
+    const moving = !reducedMotion.matches;
+    const progress = route.progress;
+    const turn = 2*Math.PI*progress;
+    coin.rotation.set(-.19, moving ? .24 + turn + Math.sin(time*.0012)*.2 : .24, -.14);
+    coin.position.y = moving ? Math.sin(time*.002)*.035 : 0;
+    coin.scale.setScalar(!moving ? 1 : 1-.11*route.sweep);
+    for (const {echo,direction} of trails) {
+      echo.visible = moving && route.sweep > .07;
+      echo.scale.setScalar(.36*route.sweep);
+      echo.position.set(direction*.89*route.sweep,-.34*route.sweep,-.38);
+      echo.rotation.set(.3,turn + direction*.5,direction*.25);
+    }
+    renderer.render(scene,camera);
+    stage.classList.add('is-rendered');
+    if (visible && moving) frame = requestAnimationFrame(draw);
+  }
+  function restart() {
+    cancelAnimationFrame(frame);
+    draw(performance.now());
+  }
+  function fit() {
+    const width = stage.clientWidth, height = stage.clientHeight;
+    if (!width || !height) return;
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+    renderer.setSize(width,height,false);
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    restart();
+  }
+  new ResizeObserver(fit).observe(stage);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    cancelAnimationFrame(frame);
+    if (visible) restart();
+  }).observe(stage);
+  reducedMotion.addEventListener('change',restart);
+  window.addEventListener('coinroutechange',() => { if (reducedMotion.matches) restart(); });
+  canvas.addEventListener('webglcontextlost',() => {
+    visible = false;
+    cancelAnimationFrame(frame);
+    stage.classList.remove('is-rendered');
+  });
+  fit();
+}
+
+try { startCoin(); } catch (error) {
+  console.warn('3D coin unavailable',error);
+}
+</script></body></html>

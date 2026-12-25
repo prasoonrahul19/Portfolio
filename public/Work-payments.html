@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multi-gateway payments · Rahul Kumar</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#211531;--muted:#584968;--line:#d9ccea;--paper:#f8f4fe;--violet:#51348e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0}a{color:var(--violet);text-underline-offset:4px}a:focus-visible{outline:2px solid #6f3bc5;outline-offset:4px}
+.hero{background:radial-gradient(ellipse at 78% 0%,#594174,transparent 56%),#291e3c;color:#fff;padding:24px clamp(20px,6vw,90px) clamp(38px,7vw,83px)}
+.hero a{color:#ecdcff}.wrap{max-width:1060px;margin:0 auto}.hero .tag{font-size:14px;color:#e1c9fa;margin-top:38px}.hero h1{max-width:16ch;font-weight:680;font-size:clamp(44px,8.6vw,106px);line-height:.96;letter-spacing:-.076em;margin:8px 0 14px}.hero p:not(.tag){color:#f0e4fa;font-size:clamp(16px,2vw,24px)}
+main{padding:36px clamp(18px,6vw,90px) 55px}.label{font-size:clamp(26px,4.3vw,51px);letter-spacing:-.054em;line-height:1.05;margin-bottom:17px}
+.flow{list-style:none;counter-reset:step;display:grid;gap:8px;padding:0;margin-bottom:20px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.flow li{counter-increment:step;min-width:0}.flow a{display:grid;gap:4px;height:100%;padding:12px;background:#eee5fa;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:640;line-height:1.3}.flow a::before{content:counter(step,decimal-leading-zero);color:var(--violet);font:12px monospace}.flow a:hover{background:#e4d5f5}
+.steps{display:grid;gap:10px}.step{padding:18px clamp(14px,3vw,24px);background:#fff;border-radius:8px;border:1px solid var(--line);scroll-margin-top:16px}.step:target{border-color:#8e61c3;box-shadow:0 0 0 2px #dbcaef}.step h3{font-size:clamp(18px,2.5vw,24px);letter-spacing:-.035em;line-height:1.2}.step p{color:var(--muted);margin-top:6px;max-width:75ch}
+.note{margin-top:21px;padding:13px 16px;border-left:3px solid #a688ca;background:#eee7f5;color:#49385d;font-size:14px}.repo{display:inline-block;margin-top:16px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px clamp(18px,6vw,90px)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,4vw,52px);align-items:center;margin-top:26px}
+.hero-grid .tag{margin-top:0}.hero-grid h1{font-size:clamp(43px,6.4vw,96px);overflow-wrap:normal}
+.gateway-visual{min-width:0;margin:0;padding:clamp(12px,2.5vw,25px);border:1px solid #8267a8;border-radius:18px;background:radial-gradient(ellipse at 70% 15%,#53376e,#231830 70%);box-shadow:0 18px 40px #130a20a0}
+.gateway-visual figcaption{font-size:12px;font-weight:650;color:#e5d1f5;margin-bottom:12px}
+.routing-stage{display:grid;justify-items:center}
+.routing-layer{width:min(100%,275px);padding:8px;text-align:center;border:1px solid #a883d5;border-radius:8px;background:linear-gradient(135deg,#52396a,#38264b);box-shadow:0 4px 0 #281a37;font-size:14px;font-weight:600}
+.routing-line{width:1px;height:31px;background:#c4aadc;position:relative}
+.routing-providers{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.routing-provider{position:relative;text-align:center;padding:7px 3px;border:1px solid #9175b1;border-radius:7px;background:linear-gradient(140deg,#46345d,#332544);box-shadow:0 4px 0 #22162e;font-size:clamp(11px,1.25vw,14px)}
+.routing-provider.active{color:#fff3d4;border-color:#ffcd87;background:linear-gradient(140deg,#705237,#442d33)}
+.routing-branches{width:calc(100% - (100% - 12px)/3);height:16px;border-top:1px solid #a085bc;border-inline:1px solid #a085bc;border-radius:5px 5px 0 0;position:relative}
+.routing-branches::before{content:"";position:absolute;left:50%;height:100%;width:1px;background:#a085bc}
+.routing-branches[data-route="left"]{border-left-color:#ffc982}.routing-branches[data-route="right"]{border-right-color:#ffc982}.routing-branches[data-route="middle"]::before{background:#ffc982}
+.route-running .routing-line::after{content:"";position:absolute;left:-3px;top:2px;width:7px;height:7px;border-radius:50%;background:#ffc982;box-shadow:0 0 12px #ffb546;animation:route-travel .56s ease both}
+.route-running .routing-line.second::after{animation-delay:.56s}
+@keyframes route-travel{0%{opacity:0;transform:translateY(0)}15%,85%{opacity:1}100%{opacity:0;transform:translateY(26px)}}
+.hero .routing-status:not(.tag){margin:12px 0 8px;min-height:2.9em;color:#ecdacb;font-size:12px;text-align:center}
+.routing-play{color:#271931;background:#fae6ff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:600 13px system-ui,sans-serif}.routing-play:hover{background:#ffd49a}.routing-play:focus-visible{outline:2px solid #ffce8b;outline-offset:4px}
+@media(max-width:730px){.hero-grid{grid-template-columns:1fr}.hero-grid h1{font-size:clamp(42px,11vw,72px)}}
+@media(prefers-reduced-motion:reduce){.route-running .routing-line::after{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<a href="/#work">← What I’ve built</a>
+<div class="hero-grid">
+  <div><p class="tag">Learnyst · Payments</p><h1>Multi-gateway payments</h1><p>One payment layer for Razorpay, Paytm, and Cashfree.</p></div>
+  <figure class="gateway-visual">
+    <figcaption>Example payment routing</figcaption>
+    <div class="routing-stage">
+      <div class="routing-layer">Payment request</div>
+      <div class="routing-line" aria-hidden="true"></div>
+      <div class="routing-layer">Shared payment layer</div>
+      <div class="routing-line second" aria-hidden="true"></div>
+      <div class="routing-branches" aria-hidden="true"></div>
+      <div class="routing-providers"><span class="routing-provider">Razorpay</span><span class="routing-provider">Paytm</span><span class="routing-provider">Cashfree</span></div>
+      <p class="routing-status" role="status">Play an example to see which provider receives the request.</p>
+      <button class="routing-play" type="button">Play payment flow</button>
+    </div>
+  </figure>
+</div>
+</div></header>
+<main><div class="wrap"><h2 class="label">Payment lifecycle</h2>
+<ol class="flow"><li><a href="#stage-1">Gateway integration</a></li><li><a href="#stage-2">Payment status</a></li><li><a href="#stage-3">Revenue split</a></li><li><a href="#stage-4">Reconciliation</a></li><li><a href="#stage-5">Settlement</a></li></ol>
+<div class="steps"><section class="step" id="stage-1"><h3>Gateway integration</h3><p>I designed a shared payment layer for Razorpay, Paytm, and Cashfree. Each gateway has its own adapter, so provider-specific details stay separate from the shared payment rules.</p></section><section class="step" id="stage-2"><h3>Payment status</h3><p>I worked on how provider callbacks update the transaction and how the system handles failed payments. The checkout response and later provider updates belong to the same transaction.</p></section><section class="step" id="stage-3"><h3>Revenue split</h3><p>I worked on the logic that separates Learnyst’s share from the amount payable to the school.</p></section><section class="step" id="stage-4"><h3>Reconciliation</h3><p>This is where the payment records in the application are compared with the provider’s records. A mismatch, such as a different amount or status, needs to be resolved before treating the records as settled.</p></section><section class="step" id="stage-5"><h3>Settlement</h3><p>Settlement is when the funds move and the school’s payable amount is paid out. A successful payment and a completed settlement are separate events.</p></section></div>
+<p class="note">Reconciliation and settlement are shown as part of the payment lifecycle.</p>
+
+</div></main>
+<footer><div class="wrap"><a href="/#work">← All work</a><a href="Work-credits.html">Next · Credit Coin →</a></div></footer>
+<script>
+const stage = document.querySelector('.routing-stage');
+const providers = [...stage.querySelectorAll('.routing-provider')];
+const branches = stage.querySelector('.routing-branches');
+const status = stage.querySelector('.routing-status');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let current = -1;
+let pending;
+
+stage.querySelector('button').addEventListener('click', () => {
+  clearTimeout(pending);
+  providers.forEach(provider => provider.classList.remove('active'));
+  delete branches.dataset.route;
+  current = (current + 1) % providers.length;
+  const provider = providers[current];
+  const destination = ['left', 'middle', 'right'][current];
+
+  const showDestination = () => {
+    provider.classList.add('active');
+    branches.dataset.route = destination;
+    status.textContent = 'Example request sent to ' + provider.textContent + '.';
+  };
+
+  stage.classList.remove('route-running');
+  if (reduced.matches) {
+    showDestination();
+    return;
+  }
+  void stage.offsetWidth;
+  stage.classList.add('route-running');
+  status.textContent = 'Sending example request…';
+  pending = setTimeout(showDestination, 1120);
+});
+</script>
+</body></html>

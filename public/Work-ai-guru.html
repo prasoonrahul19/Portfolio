@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Guru Discussion · Rahul Kumar</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#211531;--muted:#584968;--line:#d9ccea;--paper:#f8f4fe;--violet:#51348e}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+h1,h2,h3,p,ol{margin:0}a{color:var(--violet);text-underline-offset:4px}a:focus-visible{outline:2px solid #6f3bc5;outline-offset:4px}
+.hero{background:radial-gradient(ellipse at 78% 0%,#594174,transparent 56%),#291e3c;color:#fff;padding:24px clamp(20px,6vw,90px) clamp(38px,7vw,83px)}
+.hero a{color:#ecdcff}.wrap{max-width:1060px;margin:0 auto}.hero .tag{font-size:14px;color:#e1c9fa;margin-top:38px}.hero h1{max-width:16ch;font-weight:680;font-size:clamp(44px,8.6vw,106px);line-height:.96;letter-spacing:-.076em;margin:8px 0 14px}.hero p:not(.tag){color:#f0e4fa;font-size:clamp(16px,2vw,24px)}
+main{padding:36px clamp(18px,6vw,90px) 55px}.label{font-size:clamp(26px,4.3vw,51px);letter-spacing:-.054em;line-height:1.05;margin-bottom:17px}
+.flow{list-style:none;counter-reset:step;display:grid;gap:8px;padding:0;margin-bottom:20px;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+.flow li{counter-increment:step;min-width:0}.flow a{display:grid;gap:4px;height:100%;padding:12px;background:#eee5fa;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-weight:640;line-height:1.3}.flow a::before{content:counter(step,decimal-leading-zero);color:var(--violet);font:12px monospace}.flow a:hover{background:#e4d5f5}
+.steps{display:grid;gap:10px}.step{padding:18px clamp(14px,3vw,24px);background:#fff;border-radius:8px;border:1px solid var(--line);scroll-margin-top:16px}.step:target{border-color:#8e61c3;box-shadow:0 0 0 2px #dbcaef}.step h3{font-size:clamp(18px,2.5vw,24px);letter-spacing:-.035em;line-height:1.2}.step p{color:var(--muted);margin-top:6px;max-width:75ch}
+.note{margin-top:21px;padding:13px 16px;border-left:3px solid #a688ca;background:#eee7f5;color:#49385d;font-size:14px}.repo{display:inline-block;margin-top:16px;font-weight:600}
+footer{border-top:1px solid var(--line);padding:22px clamp(18px,6vw,90px)}footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<a href="/#work">← What I’ve built</a>
+<p class="tag">Learnyst · AI</p><h1>AI Guru Discussion</h1><p>Lesson-based answers with instant and admin-reviewed replies.</p>
+</div></header>
+<main><div class="wrap"><h2 class="label">How a question gets answered</h2>
+<ol class="flow"><li><a href="#stage-1">Use the lesson as context</a></li><li><a href="#stage-2">Run the AI task in the background</a></li><li><a href="#stage-3">Send or review the reply</a></li></ol>
+<div class="steps"><section class="step" id="stage-1"><h3>Use the lesson as context</h3><p>I built Guru Discussion to answer learner questions using the material from the lesson they are studying.</p></section><section class="step" id="stage-2"><h3>Run the AI task in the background</h3><p>I used Sidekiq and Redis so students could continue their lessons while the answer was prepared.</p></section><section class="step" id="stage-3"><h3>Send or review the reply</h3><p>Autopilot replies right away. Copilot lets an admin review the answer before it goes to the learner.</p></section></div>
+
+
+</div></main>
+<footer><div class="wrap"><a href="/#work">← All work</a><a href="Work-graphql.html">Next · GraphQL migration →</a></div></footer>
+</body></html>

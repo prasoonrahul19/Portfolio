@@ -349,6 +349,7 @@ async function fetchLeetcodeActivity() {
     query getUserProfile($username: String!) {
       matchedUser(username: $username) {
         submissionCalendar
+        userCalendar { streak totalActiveDays submissionCalendar }
         submitStats { acSubmissionNum { difficulty count } }
         profile { ranking }
       }
@@ -370,7 +371,7 @@ async function fetchLeetcodeActivity() {
   if (!user) throw new Error('LeetCode user not found');
 
   // submissionCalendar is a JSON string: { "timestamp": count, ... }
-  const calendar = JSON.parse(user.submissionCalendar || '{}');
+  const calendar = JSON.parse(user.userCalendar?.submissionCalendar || user.submissionCalendar || '{}');
   const activity = {}; // date string -> count
   for (const [ts, count] of Object.entries(calendar)) {
     const date = new Date(parseInt(ts, 10) * 1000).toISOString().split('T')[0];
@@ -381,8 +382,37 @@ async function fetchLeetcodeActivity() {
   const totalSolved = acStats.find(s => s.difficulty === 'All')?.count || 0;
   const ranking = user.profile?.ranking || 0;
 
-  return { activity, stats: { platform: 'LeetCode', solved: totalSolved, ranking } };
+  return {
+    activity,
+    stats: { platform: 'LeetCode', solved: totalSolved, ranking },
+    calendar: {
+      counts: calendar,
+      streak: user.userCalendar?.streak,
+      totalActiveDays: user.userCalendar?.totalActiveDays
+    }
+  };
 }
+
+let leetcodeCalendar;
+let leetcodeCalendarRequest;
+
+app.get('/api/leetcode', async (req, res) => {
+  try {
+    if (!leetcodeCalendar || Date.now() - leetcodeCalendar.fetchedAt >= 5 * 60 * 1000) {
+      leetcodeCalendarRequest ??= fetchLeetcodeActivity().then(({ calendar, stats }) => {
+        if (![calendar.streak, calendar.totalActiveDays, stats.solved].every(Number.isSafeInteger)) {
+          throw new Error('Incomplete LeetCode calendar');
+        }
+        return { ...calendar, solved: stats.solved, fetchedAt: Date.now() };
+      }).finally(() => { leetcodeCalendarRequest = null; });
+      leetcodeCalendar = await leetcodeCalendarRequest;
+    }
+    res.set('Cache-Control', 'no-store').json(leetcodeCalendar);
+  } catch (error) {
+    console.error('LeetCode calendar unavailable:', error.message);
+    res.status(503).json({ error: 'LeetCode unavailable' });
+  }
+});
 
 // ---- Codeforces: submissions API ----
 async function fetchCodeforcesActivity() {
