@@ -82,15 +82,6 @@ section { position:relative; min-height:100vh; height:100vh; overflow:hidden; }
 .s3 .title { margin-top:24px; }
 
 
-.foot { background:#e7e3fb; height:100vh; z-index:1; }
-.foot .brand { position:absolute; left:var(--pad); bottom:80px; }
-.foot .brand strong { display:block; font-size: clamp(30px,3vw,46px); font-weight:700; letter-spacing:-.02em; }
-.foot .brand span { font-size:14px; color:var(--muted); }
-.foot .cols { position:absolute; right: calc(var(--pad) + 120px); bottom:80px; display:flex; gap:64px; font-size:14.5px; font-weight:500; }
-.foot .cols a { display:block; line-height:1.9; }
-.foot .cols a:hover { color: var(--violet); }
-.foot .cta { position:absolute; left:50%; top:18vh; transform:translateX(-50%); text-align:center; }
-.foot .cta .title { font-size: clamp(30px,3.6vw,60px); }
 
 
 .loader {
@@ -126,8 +117,6 @@ section { position:relative; min-height:100vh; height:100vh; overflow:hidden; }
 .s1 .text, .s3 .text { left:18px; right:18px; width:auto; top:auto; bottom:10vh }
 .s2 .text { left:18px; right:18px; width:auto; top:14vh }
 .s3 .flower--passion { width:90vw }
-.foot .cols { right:18px; bottom:150px; gap:30px }
-.foot .brand { bottom:150px }
 }
 
 button { cursor:pointer; color:inherit; font:inherit; background:none; border:0; }
@@ -164,14 +153,6 @@ article a:hover,.cta a:hover { color:var(--violet); }
 .calendar svg text { fill:#b2aec6; font:9px Poppins,sans-serif; }
 .calendar rect:hover { stroke:white; }
 .calendar small { font-size:11px; }
-.foot .cta { width:96%; }
-.foot .cols { right:var(--pad); }
-.contact-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 12px; margin-top:16px; }
-.contact-address { font-size:clamp(13px,1.35vw,19px); font-weight:500; text-decoration:underline; text-underline-offset:4px; overflow-wrap:anywhere; }
-.contact-address span { display:inline-block; margin-left:4px; text-decoration:none; }
-.contact-copy { padding:6px 11px; border:1px solid #6d4ac260; border-radius:8px; font-size:13px; color:var(--violet); }
-.contact-copy:hover { background:#5b3bd114; }
-.contact-feedback { min-height:1.5em; margin-top:5px; font-size:12px; color:var(--muted); }
 @media (max-width:900px) {
   .nav { gap:20px; }
   .nav__links { font-size:14px; }
@@ -192,16 +173,8 @@ article a:hover,.cta a:hover { color:var(--violet); }
   .s1 .flower--hang,.s3 .flower--passion { width:min(60vw,36vh); top:-3vh; left:-15vw; }
   .activity { padding-top:max(205px,30vh); }
   .profiles { gap:5px 12px; }
-  .foot .brand { bottom:100px; }
-  .foot .cols { bottom:23px; left:var(--pad); justify-content:space-between; right:var(--pad); }
-  .foot .cta { top:15vh; }
-  .foot .brand strong { font-size:24px; }
 }
 @media (max-height:540px) {
-  .foot { min-height:510px; }
-  .foot .cta { top:80px; }
-  .foot .brand,.foot .cols { bottom:22px; }
-  .foot .brand { display:none; }
   .hero__side { bottom:8vh; top:auto; }
   .hero .flower--cosmos { width:60vw; left:-21vw; bottom:-24vw; }
 }
@@ -213,6 +186,33 @@ article a:hover,.cta a:hover { color:var(--violet); }
 .work-card h3{font-size:clamp(16px,1.6vw,22px);line-height:1.15;margin-right:20px}.work-card p{color:#534467;font-size:13px;line-height:1.5}.work-feature p{color:#ebddfa}.work-arrow{position:absolute;right:14px;top:14px}.work-card:hover{background:#f1e8ff;border-color:#9679c8}.work-feature:hover{background:#422e60}.work-card:focus-visible{outline:2px solid #713dcc;outline-offset:3px}
 @media(max-width:740px){.work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.work-grid{grid-template-columns:1fr}.work-card{min-height:0}}
+
+.foot {
+  background:#291e3c; color:#fbf6ff; height:auto; min-height:100svh; z-index:1;
+  display:flex; padding:clamp(68px,11vh,125px) var(--pad) 24px;
+}
+.footer-inner { width:min(1090px,100%); margin-inline:auto; display:flex; flex-direction:column; justify-content:space-between; gap:clamp(120px,28vh,290px); }
+.foot .title { font-size:clamp(34px,5.4vw,70px); letter-spacing:-.05em; }
+.footer-role { margin-top:6px; color:#d9c8ef; font-size:clamp(13px,1.3vw,16px); }
+.footer-contacts { display:grid; grid-template-columns:1.6fr 1fr 1fr; border-block:1px solid #eadbff4d; }
+.footer-contact { display:flex; min-width:0; padding:15px 18px; flex-direction:column; align-items:flex-start; gap:4px; }
+.footer-contact:first-child { padding-left:0; }
+.footer-contact+.footer-contact { border-left:1px solid #eadbff4d; }
+.footer-contact-label { font-size:12px; color:#d9c8ef; }
+.footer-contact a { color:#fff; overflow-wrap:anywhere; font-size:clamp(13px,1.45vw,18px); font-weight:600; }
+.foot a:hover { color:#f7d499; text-decoration:underline; text-underline-offset:4px; }
+.contact-copy { padding:2px 0; border:0; background:none; color:#e9d5ff; font-size:12px; }
+.contact-copy:hover { text-decoration:underline; }
+.contact-feedback { min-height:1.5em; margin-top:5px; font-size:12px; color:#e9d5ff; }
+.footer-bottom,.footer-links { display:flex; gap:8px 18px; flex-wrap:wrap; align-items:center; }
+.footer-bottom { justify-content:space-between; font-size:13px; color:#e9d9f8; }
+@media(max-width:640px) {
+  .footer-inner { gap:clamp(125px,23vh,210px); }
+  .footer-contacts { grid-template-columns:1fr; }
+  .footer-contact { padding:9px 0; }
+  .footer-contact+.footer-contact { border-left:0; border-top:1px solid #eadbff4d; }
+}
+@media(max-height:520px) { .footer-inner { gap:120px; } }
 </style>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
@@ -330,19 +330,34 @@ article a:hover,.cta a:hover { color:var(--violet); }
      </div>
    </div>
  </section>
- <section class="foot" id="contact" data-theme="light">
-   <div class="cta">
-     <h2 class="title reveal">Email me</h2>
-     <div class="contact-actions reveal d1">
-       <a class="contact-address" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prasoon.rahulkumar19%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Open a Gmail draft to prasoon.rahulkumar19@gmail.com">prasoon.rahulkumar19@gmail.com<span aria-hidden="true">↗</span></a>
-       <button class="contact-copy" type="button" hidden>Copy email</button>
+ <section class="foot" id="contact" data-theme="dark" aria-labelledby="footer-title">
+   <div class="footer-inner">
+     <div>
+       <h2 class="title" id="footer-title">Contact Rahul</h2>
+       <p class="footer-role">Backend Engineer · Payment Systems</p>
      </div>
-     <p class="contact-feedback" role="status"></p>
-   </div>
-   <div class="brand reveal"><strong>Rahul Kumar</strong><span>Backend Engineer</span></div>
-   <div class="cols reveal d1">
-     <div><a href="https://github.com/prasoonrahul19">GitHub ↗</a><a href="https://leetcode.com/u/Rahul_19_08/">LeetCode ↗</a></div>
-     <div><a class="resume-link" href="#resume">Resume ↗</a><a href="#top">Back to top ↑</a></div>
+     <footer>
+       <div class="footer-contacts">
+         <div class="footer-contact">
+           <span class="footer-contact-label">Email</span>
+           <a class="contact-address" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=prasoon.rahulkumar19%40gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Open a Gmail draft to prasoon.rahulkumar19@gmail.com">prasoon.rahulkumar19@gmail.com ↗</a>
+           <button class="contact-copy" type="button" hidden>Copy email</button>
+         </div>
+         <div class="footer-contact">
+           <span class="footer-contact-label">LinkedIn</span>
+           <a href="https://www.linkedin.com/in/rahul-kumar-899b58111/">Rahul Kumar ↗</a>
+         </div>
+         <div class="footer-contact">
+           <span class="footer-contact-label">Phone</span>
+           <a href="tel:+918757637382">+91 87576 37382</a>
+         </div>
+       </div>
+       <p class="contact-feedback" role="status"></p>
+       <div class="footer-bottom">
+         <div class="footer-links"><a href="https://github.com/prasoonrahul19">GitHub ↗</a><a href="https://leetcode.com/u/Rahul_19_08/">LeetCode ↗</a><a class="resume-link" href="#resume">Resume ↗</a></div>
+         <a href="#top">Back to top ↑</a>
+       </div>
+     </footer>
    </div>
  </section>
 </main>
